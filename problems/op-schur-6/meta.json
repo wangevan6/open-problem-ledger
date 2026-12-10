@@ -1,0 +1,19 @@
+{
+  "id": "op-schur-6",
+  "type": "open",
+  "title": "Split 1..538 into six sum-free sets",
+  "msc": "05D10",
+  "family": "schur",
+  "params": {
+    "k": 6,
+    "n_max": 2000
+  },
+  "direction": "max",
+  "goal": 538,
+  "status": "Open. The best known lower bound is S(6) >= 537 (October 2026), improving S(6) >= 536 from 2000.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "H. Fredricksen, M. M. Sweet, Symmetric sum-free partitions and lower bounds for Schur numbers, Electron. J. Combin. 7 (2000) R32.",
+    "A new lower bound for the sixth Schur number: S(6) >= 537, arXiv:2610.31362 (2026)."
+  ]
+}

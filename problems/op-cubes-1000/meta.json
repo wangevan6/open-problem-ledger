@@ -1,0 +1,25 @@
+{
+  "id": "op-cubes-1000",
+  "type": "open",
+  "title": "The seven integers below 1000 not yet written as a sum of three cubes",
+  "msc": "11D25",
+  "family": "cubes",
+  "params": {
+    "targets": [
+      114,
+      390,
+      627,
+      633,
+      732,
+      921,
+      975
+    ]
+  },
+  "direction": "exists",
+  "goal": null,
+  "status": "Open for each of 114, 390, 627, 633, 732, 921 and 975.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "A. R. Booker, A. V. Sutherland, On a question of Mordell, Proc. Natl. Acad. Sci. USA 118 (2021) e2022377118."
+  ]
+}

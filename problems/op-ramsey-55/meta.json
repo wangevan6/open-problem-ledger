@@ -1,0 +1,20 @@
+{
+  "id": "op-ramsey-55",
+  "type": "open",
+  "title": "A 2-colouring of K43 with no monochromatic K5",
+  "msc": "05C55",
+  "family": "ramsey",
+  "params": {
+    "k": 5,
+    "n_max": 48
+  },
+  "direction": "max",
+  "goal": 43,
+  "status": "Open. 43 <= R(5,5) <= 46. The best known colouring has 42 vertices. Many researchers expect R(5,5) = 43, in which case no colouring on 43 vertices exists.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "G. Exoo, A lower bound for R(5,5), J. Graph Theory 13 (1989) 97-98.",
+    "B. D. McKay, S. P. Radziszowski, Subgraph counting identities and Ramsey numbers, J. Combin. Theory Ser. B 69 (1997) 193-209.",
+    "V. Angeltveit, B. D. McKay, R(5,5) <= 46, arXiv:2409.15709 (2024)."
+  ]
+}

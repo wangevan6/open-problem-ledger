@@ -1,0 +1,18 @@
+{
+  "id": "pr-ramsey-4",
+  "type": "practice",
+  "title": "A 2-colouring of K17 with no monochromatic K4",
+  "msc": "05C55",
+  "family": "ramsey",
+  "params": {
+    "k": 4,
+    "n_max": 20
+  },
+  "direction": "max",
+  "goal": 17,
+  "status": "Known. R(4,4) = 18, so such a colouring exists on 17 vertices and not on 18.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "R. E. Greenwood, A. M. Gleason, Combinatorial relations and chromatic graphs, Canad. J. Math. 7 (1955) 1-7."
+  ]
+}

@@ -1,0 +1,328 @@
+{
+"groups": [
+"Foundations",
+"Algebra & discrete mathematics",
+"Analysis",
+"Geometry & topology",
+"Probability, computing",
+"Mathematical physics",
+"Applications"
+],
+"areas": [
+[
+"00",
+"General",
+0
+],
+[
+"01",
+"History and biography",
+0
+],
+[
+"03",
+"Mathematical logic and foundations",
+0
+],
+[
+"05",
+"Combinatorics",
+1
+],
+[
+"06",
+"Order, lattices, ordered algebraic structures",
+1
+],
+[
+"08",
+"General algebraic systems",
+1
+],
+[
+"11",
+"Number theory",
+1
+],
+[
+"12",
+"Field theory and polynomials",
+1
+],
+[
+"13",
+"Commutative algebra",
+1
+],
+[
+"14",
+"Algebraic geometry",
+1
+],
+[
+"15",
+"Linear and multilinear algebra; matrix theory",
+1
+],
+[
+"16",
+"Associative rings and algebras",
+1
+],
+[
+"17",
+"Nonassociative rings and algebras",
+1
+],
+[
+"18",
+"Category theory; homological algebra",
+1
+],
+[
+"19",
+"K-theory",
+1
+],
+[
+"20",
+"Group theory and generalizations",
+1
+],
+[
+"22",
+"Topological groups, Lie groups",
+1
+],
+[
+"26",
+"Real functions",
+2
+],
+[
+"28",
+"Measure and integration",
+2
+],
+[
+"30",
+"Functions of a complex variable",
+2
+],
+[
+"31",
+"Potential theory",
+2
+],
+[
+"32",
+"Several complex variables and analytic spaces",
+2
+],
+[
+"33",
+"Special functions",
+2
+],
+[
+"34",
+"Ordinary differential equations",
+2
+],
+[
+"35",
+"Partial differential equations",
+2
+],
+[
+"37",
+"Dynamical systems and ergodic theory",
+2
+],
+[
+"39",
+"Difference and functional equations",
+2
+],
+[
+"40",
+"Sequences, series, summability",
+2
+],
+[
+"41",
+"Approximations and expansions",
+2
+],
+[
+"42",
+"Harmonic analysis on Euclidean spaces",
+2
+],
+[
+"43",
+"Abstract harmonic analysis",
+2
+],
+[
+"44",
+"Integral transforms, operational calculus",
+2
+],
+[
+"45",
+"Integral equations",
+2
+],
+[
+"46",
+"Functional analysis",
+2
+],
+[
+"47",
+"Operator theory",
+2
+],
+[
+"49",
+"Calculus of variations and optimal control",
+2
+],
+[
+"51",
+"Geometry",
+3
+],
+[
+"52",
+"Convex and discrete geometry",
+3
+],
+[
+"53",
+"Differential geometry",
+3
+],
+[
+"54",
+"General topology",
+3
+],
+[
+"55",
+"Algebraic topology",
+3
+],
+[
+"57",
+"Manifolds and cell complexes",
+3
+],
+[
+"58",
+"Global analysis, analysis on manifolds",
+3
+],
+[
+"60",
+"Probability theory and stochastic processes",
+4
+],
+[
+"62",
+"Statistics",
+4
+],
+[
+"65",
+"Numerical analysis",
+4
+],
+[
+"68",
+"Computer science",
+4
+],
+[
+"70",
+"Mechanics of particles and systems",
+5
+],
+[
+"74",
+"Mechanics of deformable solids",
+5
+],
+[
+"76",
+"Fluid mechanics",
+5
+],
+[
+"78",
+"Optics, electromagnetic theory",
+5
+],
+[
+"80",
+"Classical thermodynamics, heat transfer",
+5
+],
+[
+"81",
+"Quantum theory",
+5
+],
+[
+"82",
+"Statistical mechanics, structure of matter",
+5
+],
+[
+"83",
+"Relativity and gravitational theory",
+5
+],
+[
+"85",
+"Astronomy and astrophysics",
+5
+],
+[
+"86",
+"Geophysics",
+5
+],
+[
+"90",
+"Operations research, mathematical programming",
+6
+],
+[
+"91",
+"Game theory, economics, finance, social and behavioral sciences",
+6
+],
+[
+"92",
+"Biology and other natural sciences",
+6
+],
+[
+"93",
+"Systems theory; control",
+6
+],
+[
+"94",
+"Information and communication theory, circuits",
+6
+],
+[
+"97",
+"Mathematics education",
+6
+]
+]
+}

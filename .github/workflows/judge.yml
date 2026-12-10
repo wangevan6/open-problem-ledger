@@ -1,0 +1,96 @@
+# Judges ledger entries. Always runs the workflow and code from main.
+# Triggers: a comment "/judge" on a pull request (a doorbell: the event's
+# content is never used; every pending PR is fetched and judged from scratch),
+# a schedule as a fallback, or by hand. No workflow here is triggered by
+# pull_request, so code inside a PR is never run by us. See judge/README.md.
+name: judge
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: judge
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.event_name != 'issue_comment' || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/judge'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      count: ${{ steps.fetch.outputs.count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: verdicts
+          path: vd
+          persist-credentials: false
+      - id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPL_PER_ACCOUNT: ${{ vars.OPL_PER_ACCOUNT }}
+        run: |
+          mkdir -p bundle/history
+          if [ -d vd/verdicts ]; then cp vd/verdicts/*.json bundle/history/ 2>/dev/null || true; fi
+          python3 -I main/judge/fetch.py bundle/history bundle
+          cp -R main/checkers main/problems main/judge bundle/
+      - if: steps.fetch.outputs.count != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle
+          path: bundle
+          retention-days: 3
+
+  judge:
+    needs: fetch
+    if: needs.fetch.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle
+          path: bundle
+      - run: python3 -I bundle/judge/run_judge.py bundle out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verdicts
+          path: out
+          retention-days: 3
+
+  record:
+    needs: judge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verdicts
+          path: out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I main/judge/record.py out

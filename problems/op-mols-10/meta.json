@@ -1,0 +1,19 @@
+{
+  "id": "op-mols-10",
+  "type": "open",
+  "title": "Three mutually orthogonal Latin squares of order 10",
+  "msc": "05B15",
+  "family": "mols",
+  "params": {
+    "order": 10,
+    "count": 3
+  },
+  "direction": "exists",
+  "goal": null,
+  "status": "Open. Two orthogonal Latin squares of order 10 exist; a complete set of nine does not.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "E. T. Parker, Orthogonal Latin squares, Proc. Natl. Acad. Sci. USA 45 (1959) 859-862.",
+    "C. W. H. Lam, L. Thiel, S. Swiercz, The non-existence of finite projective planes of order 10, Canad. J. Math. 41 (1989) 1117-1123."
+  ]
+}

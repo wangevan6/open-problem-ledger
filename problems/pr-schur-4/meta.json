@@ -1,0 +1,19 @@
+{
+  "id": "pr-schur-4",
+  "type": "practice",
+  "title": "Split 1..44 into four sum-free sets",
+  "msc": "05D10",
+  "family": "schur",
+  "params": {
+    "k": 4,
+    "n_max": 60
+  },
+  "direction": "max",
+  "goal": 44,
+  "status": "Known. The Schur number S(4) is 44.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "L. D. Baumert, Sum-free sets, JPL Research Summary 36-10, vol. 1 (1961) 16-18.",
+    "H. Fredricksen, M. M. Sweet, Symmetric sum-free partitions and lower bounds for Schur numbers, Electron. J. Combin. 7 (2000) R32."
+  ]
+}

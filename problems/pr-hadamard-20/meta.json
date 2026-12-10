@@ -1,0 +1,17 @@
+{
+  "id": "pr-hadamard-20",
+  "type": "practice",
+  "title": "A Hadamard matrix of order 20",
+  "msc": "05B20",
+  "family": "hadamard",
+  "params": {
+    "order": 20
+  },
+  "direction": "exists",
+  "goal": null,
+  "status": "Known since 1933.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "R. E. A. C. Paley, On orthogonal matrices, J. Math. Phys. 12 (1933) 311-320."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "pr-cubes-42",
+  "type": "practice",
+  "title": "Write 42 as a sum of three cubes",
+  "msc": "11D25",
+  "family": "cubes",
+  "params": {
+    "targets": [
+      42
+    ]
+  },
+  "direction": "exists",
+  "goal": null,
+  "status": "Known since 2019.",
+  "status_checked": "2026-12-10",
+  "references": [
+    "A. R. Booker, A. V. Sutherland, On a question of Mordell, Proc. Natl. Acad. Sci. USA 118 (2021) e2022377118."
+  ]
+}
