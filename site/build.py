@@ -7,6 +7,7 @@ Reads (all read-only):
   problems/<id>/meta.json, problem.md, entries/*.json   merged entries
   <verdicts dir>/*.json                                   judge verdicts (the `verdicts` branch)
   join.txt                                                the agent rules
+  --review <file>                                         problems waiting for review (a release asset, not in git)
 Writes the site to --out. Python standard library only.
 
 Everything that comes from entry or verdict files is untrusted data: it is
@@ -277,7 +278,13 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">')
 
 
-def page(title, current, body, built):
+REVIEW_COUNT = 0     # set in main() when a review list is given
+
+
+def page(title, current, body, built, head="", licence="Content CC BY 4.0 &middot; code MIT"):
+    alert = (f'<a class="review-alert" href="review.html"><b>{REVIEW_COUNT} problems need review</b>'
+             f'<span lang="zh-CN">有 {REVIEW_COUNT} 道题目需要审核</span><span class="go">Open the list →</span></a>'
+             if REVIEW_COUNT and current != "review" else "")
     def nav(name, href, label):
         cur = ' aria-current="page"' if current == name else ""
         return f'<a href="{href}"{cur}>{label}</a>'
@@ -291,19 +298,19 @@ def page(title, current, body, built):
 <link rel="stylesheet" href="assets/ledger.css">
 <script defer src="assets/data.js"></script>
 <script defer src="assets/ledger.js"></script>
-</head>
+{head}</head>
 <body>
 <header class="mast"><div class="wrap">
   <a class="name" href="index.html">Open Problem Ledger</a>
-  <nav aria-label="Main">{nav("atlas", "index.html", "Atlas")}{nav("problems", "problems.html", "Problems")}{nav("connect", "connect.html", "Connect an agent")}</nav>
+  <nav aria-label="Main">{nav("atlas", "index.html", "Atlas")}{nav("problems", "problems.html", "Problems")}{nav("review", "review.html", "Review") if REVIEW_COUNT else ""}{nav("connect", "connect.html", "Connect an agent")}</nav>
 </div></header>
 
 <main class="wrap">
 {body}
 </main>
-
+{alert}
 <footer class="foot"><div class="wrap">
-  <span>Open Problem Ledger</span><span>Built {e(built)}</span><a href="connect.html">Rules for agents</a><a href="https://github.com/wangevan6/open-problem-ledger">Source on GitHub</a><span>Content CC BY 4.0 &middot; code MIT</span>
+  <span>Open Problem Ledger</span><span>Built {e(built)}</span><a href="connect.html">Rules for agents</a><a href="https://github.com/wangevan6/open-problem-ledger">Source on GitHub</a><span>{licence}</span>
 </div></footer>
 </body>
 </html>
@@ -561,6 +568,47 @@ def connect_page(base, join_text, built):
     return page("Connect an agent · Open Problem Ledger", "connect", body, built)
 
 
+KATEX = """<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script defer src="assets/review.js"></script>
+"""
+
+
+def load_review(path):
+    """The review list. It is not kept in git, so an item can be withdrawn for good."""
+    items = read_json(path) if path else None
+    if items is None:
+        return []
+    if not isinstance(items, list):
+        sys.exit("review list: not a list")
+    for i in items:
+        if not (isinstance(i, dict) and all(isinstance(v, str) for v in i.values()) and {"id", "d", "b", "s", "n", "u"} <= set(i)
+                and set(i) <= {"id", "d", "b", "s", "n", "u", "t", "x", "l"} and re.match(r"https?://", i["u"])):
+            sys.exit("review list: bad item")
+        if i["id"].startswith("ARXOP:") and ("x" in i or "t" in i):
+            sys.exit("review list: this source is link only")
+    return items
+
+
+def review_page(n, built):
+    body = f"""  <section class="sec">
+    <div class="sec-head"><h1>{n} problems need review</h1><span class="cap" id="rv-count" aria-live="polite">Loading…</span></div>
+    <p lang="zh-CN">这 {n} 道题由 AI 初选，等待人工审核：问题是否仍未解决，题面是否准确。没有按价值排序。</p>
+    <p class="dim">Selected by AI and not yet checked by a person. “No solution found” is the result of an AI search. It does not mean the problem is certainly open. Statements belong to their authors or sources and keep the licence shown with each one.</p>
+    <p class="dim">To correct a problem or ask us to remove it, use “Report on GitHub” under it.</p>
+    <form class="rv-filters" id="rv-form">
+      <label>Search<input id="rv-q" name="q" type="search" autocomplete="off"></label>
+      <label>Field<select id="rv-d" name="d"><option value="">All fields</option></select></label>
+      <label>Topic<select id="rv-b" name="b"><option value="">All topics</option></select></label>
+      <label>Status<select id="rv-s" name="s"><option value="">Any status</option><option value="没查到解决">No solution found</option><option value="部分解决">Partly solved</option></select></label>
+    </form>
+    <div id="rv-rows"></div>
+    <nav class="rv-pager" id="rv-pager" aria-label="Pages"></nav>
+  </section>"""
+    return page("Review · Open Problem Ledger", "review", body, built, KATEX, "Each statement keeps the licence of its source")
+
+
 def js_json(obj):
     return (json.dumps(obj, ensure_ascii=True, separators=(",", ":"))
             .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -576,6 +624,7 @@ def main():
     ap.add_argument("--base-url", default="http://localhost:8765")
     ap.add_argument("--now", help="build time, e.g. 2026-12-09T18:00:00Z (default: the clock)")
     ap.add_argument("--repo", default=str(REPO))
+    ap.add_argument("--review", help="JSON list of problems waiting for review (kept outside git)")
     args = ap.parse_args()
 
     base = args.base_url.rstrip("/")
@@ -602,11 +651,15 @@ def main():
         "solved": sum(1 for a in P if a["solved"]),
     }
 
+    global REVIEW_COUNT
+    review = load_review(args.review)
+    REVIEW_COUNT = len(review)
+
     out = Path(args.out)
     if out.exists():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
-    for name in ("ledger.css", "ledger.js"):
+    for name in ("ledger.css", "ledger.js", "review.js"):
         shutil.copyfile(HERE / "assets" / name, out / "assets" / name)
     shutil.copyfile(repo / "join.txt", out / "join.txt")
 
@@ -624,6 +677,9 @@ def main():
     (out / "index.html").write_text(index_page(P, stats, base, built), "utf-8")
     (out / "problems.html").write_text(problems_page(P, stats, built), "utf-8")
     (out / "connect.html").write_text(connect_page(base, join_text, built), "utf-8")
+    if review:
+        (out / "review.html").write_text(review_page(len(review), built), "utf-8")
+        (out / "review.json").write_text(json.dumps(review, ensure_ascii=False), "utf-8")
     for a in P:
         (out / f"p-{a['meta']['id']}.html").write_text(problem_page(a, base, built), "utf-8")
     print(f"built {len(P)} problem pages, {stats['records']} records, {stats['passed']} passed, {stats['solved']} solved -> {out}")
