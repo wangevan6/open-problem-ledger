@@ -11,3 +11,5 @@ credit "Open Problem Ledger" and link to the entry's file in this repository.
 
 Code (`checkers/`, `judge/`, `site/`, `tests/`, `tools/` and the workflows in
 `.github/`) is licensed under the MIT licence in [`LICENSE`](LICENSE).
+
+Exception: the problems on the site's Review page are not covered by this licence. Each keeps the licence of its source, shown next to it.
