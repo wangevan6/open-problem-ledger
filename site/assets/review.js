@@ -22,9 +22,9 @@
       el("p", { className: "rv-score", title: "First rating by an AI model, not confirmed by an expert" }, el("b", {}, i.g + "/10"), el("span", {}, "importance"), el("span", { lang: "zh-CN" }, "模型初评"))),
       el("p", { className: "rv-meta" }, el("span", {}, FIELD[i.d] || i.d), el("span", {}, i.b), el("span", { className: "k " + (part ? "amber" : "blue") }, part ? "Partly solved" : "No solution found"),
         i.r ? el("span", { className: "k plain" }, "Our wording") : ""),
-      i.x ? el("div", { className: "rv-text" }, i.x) : el("p", { className: "dim" }, "The full statement is being written. Until then, read the question in the paper. ", el("span", { lang: "zh-CN" }, "题面正在写，暂时请看论文。")),
+      i.x ? el("div", { className: "rv-text" }, i.x.replace(/\s*(\$\$[^$]+\$\$)\s*/g, "$1")) : el("p", { className: "dim" }, "The full statement is being written. Until then, read the question in the paper. ", el("span", { lang: "zh-CN" }, "题面正在写，暂时请看论文。")),
       el("details", { className: "rv-why" }, el("summary", {}, `Why ${i.g}/10?`), el("p", {}, i.w), el("p", { lang: "zh-CN" }, i.wz), el("p", { className: "dim" }, "First rating by an AI model, not confirmed by an expert. 模型初评，未经专家确认。")),
-      el("p", { className: "rv-meta" }, el("a", { href: i.u, rel: "noopener nofollow" }, i.x ? "Source" : "Read the paper"), el("a", { href: report, rel: "noopener" }, "Report on GitHub"), i.p ? el("span", {}, "In the paper: " + i.p) : "", i.l ? el("span", {}, "Licence: " + i.l) : ""));
+      el("p", { className: "rv-meta" }, el("a", { href: i.u, rel: "noopener nofollow" }, i.x ? "Source" : "Read the paper"), el("a", { href: report, rel: "noopener" }, "Report on GitHub"), i.p ? el("span", { lang: "zh-CN" }, "原文位置：" + i.p) : "", i.l ? el("span", {}, "Licence: " + i.l) : ""));
   }
   function draw() {
     const words = f.q.value.toLowerCase().split(/\s+/).filter(Boolean);
