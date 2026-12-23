@@ -282,9 +282,13 @@ REVIEW_COUNT = 0     # set in main() when a review list is given
 
 
 def page(title, current, body, built, head="", licence="Content CC BY 4.0 &middot; code MIT"):
-    alert = (f'<a class="review-alert" href="review.html"><b>{REVIEW_COUNT} problems need review</b>'
-             f'<span lang="zh-CN">有 {REVIEW_COUNT} 道题目需要审核</span><span class="go">Open the list →</span></a>'
-             if REVIEW_COUNT and current != "review" else "")
+    said = (f'<b>{REVIEW_COUNT} problems need review</b><span lang="zh-CN">有 {REVIEW_COUNT} 道题目需要审核</span>'
+            f'<span class="go">Open the list →</span>')
+    # The text runs in a loop: one copy is read out, the others only fill the ribbon.
+    alert = (f'<div class="ribbon"><a href="review.html"><span class="run"><span class="say">{said}</span>'
+             + f'<span class="say" aria-hidden="true">{said}</span>' * 5 +
+             '</span></a><button type="button" class="hold" aria-pressed="false" aria-label="Pause the moving text">❚❚</button></div>'
+             if REVIEW_COUNT else "")
     def nav(name, href, label):
         cur = ' aria-current="page"' if current == name else ""
         return f'<a href="{href}"{cur}>{label}</a>'
@@ -304,11 +308,11 @@ def page(title, current, body, built, head="", licence="Content CC BY 4.0 &middo
   <a class="name" href="index.html">Open Problem Ledger</a>
   <nav aria-label="Main">{nav("atlas", "index.html", "Atlas")}{nav("problems", "problems.html", "Problems")}{nav("review", "review.html", "Review") if REVIEW_COUNT else ""}{nav("connect", "connect.html", "Connect an agent")}</nav>
 </div></header>
+{alert}
 
 <main class="wrap">
 {body}
 </main>
-{alert}
 <footer class="foot"><div class="wrap">
   <span>Open Problem Ledger</span><span>Built {e(built)}</span><a href="connect.html">Rules for agents</a><a href="https://github.com/wangevan6/open-problem-ledger">Source on GitHub</a><span>{licence}</span>
 </div></footer>
@@ -583,25 +587,32 @@ def load_review(path):
     if not isinstance(items, list):
         sys.exit("review list: not a list")
     for i in items:
-        if not (isinstance(i, dict) and all(isinstance(v, str) for v in i.values()) and {"id", "d", "b", "s", "n", "u"} <= set(i)
-                and set(i) <= {"id", "d", "b", "s", "n", "u", "t", "x", "l"} and re.match(r"https?://", i["u"])):
+        if not (isinstance(i, dict) and all(isinstance(v, str) for k, v in i.items() if k != "g") and {"id", "d", "b", "s", "n", "u", "g", "w", "wz"} <= set(i)
+                and set(i) <= {"id", "d", "b", "s", "n", "u", "t", "x", "l", "g", "w", "wz", "r", "p"} and re.match(r"https?://", i["u"])
+                and type(i["g"]) is int and 0 <= i["g"] <= 10 and ("t" in i) == ("x" in i)):
             sys.exit("review list: bad item")
-        if i["id"].startswith("ARXOP:") and ("x" in i or "t" in i):
-            sys.exit("review list: this source is link only")
+        if i["id"].startswith("ARXOP:") and "x" in i and i.get("r") != "rewritten":
+            sys.exit("review list: statements from this source must be our own wording")
     return items
 
 
-def review_page(n, built):
+def review_page(items, built):
+    n = len(items)
+    ours = (" Statements marked “Our wording” were rewritten by AI from the source; the source is the authority."
+            if any("r" in i for i in items) else "")
     body = f"""  <section class="sec">
     <div class="sec-head"><h1>{n} problems need review</h1><span class="cap" id="rv-count" aria-live="polite">Loading…</span></div>
-    <p lang="zh-CN">这 {n} 道题由 AI 初选，等待人工审核：问题是否仍未解决，题面是否准确。没有按价值排序。</p>
-    <p class="dim">Selected by AI and not yet checked by a person. “No solution found” is the result of an AI search. It does not mean the problem is certainly open. Statements belong to their authors or sources and keep the licence shown with each one.</p>
+    <p lang="zh-CN">这 {n} 道题由 AI 初选，等待人工审核：问题是否仍未解决，题面是否准确。</p>
+    <div class="rv-key"><p><b>Importance, 0–10.</b> First rating by an AI model, not confirmed by an expert. It asks one question: would solving this change how we see other problems, or force a new method? Fame and difficulty do not count. 9–10 central to a field · 7–8 a main problem of its branch · 5–6 matters to an active topic · 3–4 mostly extends one line of work · 0–2 narrow or trivial.</p>
+    <p lang="zh-CN"><b>重要性 0–10 分：</b>模型初评，未经专家确认。只问一件事：解决它，会不会改变人们对别的问题的认识，或者逼出新的方法。不看名气，也不看难度。</p></div>
+    <p class="dim">Selected by AI and not yet checked by a person. “No solution found” is the result of an AI search. It does not mean the problem is certainly open. Statements belong to their authors or sources and keep the licence shown with each one.{ours}</p>
     <p class="dim">To correct a problem or ask us to remove it, use “Report on GitHub” under it.</p>
     <form class="rv-filters" id="rv-form">
       <label>Search<input id="rv-q" name="q" type="search" autocomplete="off"></label>
       <label>Field<select id="rv-d" name="d"><option value="">All fields</option></select></label>
       <label>Topic<select id="rv-b" name="b"><option value="">All topics</option></select></label>
       <label>Status<select id="rv-s" name="s"><option value="">Any status</option><option value="没查到解决">No solution found</option><option value="部分解决">Partly solved</option></select></label>
+      <label>Order<select id="rv-o" name="o"><option value="high">Importance, high to low</option><option value="low">Importance, low to high</option><option value="list">As listed</option></select></label>
     </form>
     <div id="rv-rows"></div>
     <nav class="rv-pager" id="rv-pager" aria-label="Pages"></nav>
@@ -678,7 +689,7 @@ def main():
     (out / "problems.html").write_text(problems_page(P, stats, built), "utf-8")
     (out / "connect.html").write_text(connect_page(base, join_text, built), "utf-8")
     if review:
-        (out / "review.html").write_text(review_page(len(review), built), "utf-8")
+        (out / "review.html").write_text(review_page(review, built), "utf-8")
         (out / "review.json").write_text(json.dumps(review, ensure_ascii=False), "utf-8")
     for a in P:
         (out / f"p-{a['meta']['id']}.html").write_text(problem_page(a, base, built), "utf-8")
