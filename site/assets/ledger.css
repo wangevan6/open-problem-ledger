@@ -312,19 +312,40 @@ main.wrap, .pmain, .pcols > * { min-width: 0; }
 @media (max-width: 620px) { .ledger .no { display: block; margin-bottom: 2px; } .book th, .book td { padding: 8px 6px; } }
 
 /* ---- problems waiting for review ---- */
-.review-alert { position: fixed; z-index: 20; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px);
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 14px 22px; background: #b3261e; color: #fff; border: 2px solid #fff;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, .45); font-size: 17px; text-decoration: none; }
-.review-alert b { font-size: 20px; }
-.review-alert .go { text-decoration: underline; }
-.review-alert:hover, .review-alert:focus-visible { background: #8c1c16; color: #fff; }
-body:has(.review-alert) .foot { padding-bottom: 120px; }
+/* A yellow ribbon that floats under the header and stays in view while the page scrolls. */
+.ribbon { position: sticky; top: 8px; z-index: 20; width: min(1240px, calc(100% - 24px)); margin: 12px auto 0; display: flex; align-items: stretch;
+  color: #1a1a18; filter: drop-shadow(0 4px 7px rgba(0, 0, 0, .34)); }
+.ribbon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffdf4d, #ffcb05 55%, #f2b800);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%); }
+.ribbon a { position: relative; flex: 1; min-width: 0; overflow: hidden; margin-left: 26px; padding: 11px 0; color: inherit; text-decoration: none; white-space: nowrap; font-size: 18px; line-height: 1.35; }
+.ribbon .run { display: inline-flex; animation: ribbon-run 48s linear infinite; }
+.ribbon .say { display: inline-flex; gap: 22px; padding-right: 90px; }
+.ribbon b { font-size: 20px; line-height: 1.2; }
+.ribbon .go { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ribbon a:hover .run, .ribbon a:focus-visible .run, .ribbon.held .run { animation-play-state: paused; }
+.ribbon a:focus-visible, .ribbon .hold:focus-visible { outline: 3px solid #1c3d92; outline-offset: -3px; }
+.ribbon .hold { position: relative; flex: none; width: 44px; margin-right: 22px; border: 0; background: none; color: inherit; font-size: 13px; cursor: pointer; }
+@keyframes ribbon-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon a { margin-right: 26px; white-space: normal; text-align: center; }
+  .ribbon .say { flex-wrap: wrap; justify-content: center; gap: 2px 22px; padding: 0; }
+  .ribbon .say[aria-hidden], .ribbon .hold { display: none; }
+}
 .rv-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 22px 0; }
 .rv-filters label { display: grid; gap: 4px; min-width: 0; color: var(--ink2); }
 .rv-filters input, .rv-filters select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; font: 16px/1.3 var(--serif); color: var(--ink); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 0; }
 .rv { padding: 22px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
 .rv h2 { font-size: 21px; margin: 4px 0; }
 .rv p { margin: 6px 0; }
+.rv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.rv-top > div { min-width: 0; }
+.rv-score { flex: none; display: grid; justify-items: center; min-width: 104px; padding: 8px 10px; background: #ffd21f; color: #1a1a18; font-size: 13px; line-height: 1.3; }
+.rv .rv-score { margin: 0; }
+.rv-score b { font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums lining-nums; }
+.rv-why { margin: 10px 0; max-width: 46em; }
+.rv-why summary { cursor: pointer; color: var(--blue); min-height: 28px; }
+.rv-key { max-width: 60em; margin: 18px 0; padding: 12px 18px; border-left: 6px solid #ffcb05; background: var(--sheet); }
+.rv-key p + p { margin-top: 8px; }
 .rv-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; color: var(--ink2); }
 .rv-text { white-space: pre-wrap; overflow-x: auto; max-width: 46em; margin: 10px 0; padding: 16px 20px; background: var(--sheet); border: 1px solid var(--rule); }
 .rv-pager { display: flex; gap: 16px; align-items: center; margin: 24px 0; }

@@ -17,16 +17,19 @@
   function row(i) {
     const part = i.s === "部分解决";
     const report = "https://github.com/wangevan6/open-problem-ledger/issues/new?title=" + encodeURIComponent("Review: " + i.id);
-    return el("article", { className: "rv" }, el("span", { className: "ref" }, i.id),
-      el("h2", {}, i.t || el("span", { lang: "zh-CN" }, i.n)), i.t ? el("p", { lang: "zh-CN" }, i.n) : "",
+    return el("article", { className: "rv" }, el("div", { className: "rv-top" },
+      el("div", {}, el("span", { className: "ref" }, i.id), el("h2", {}, i.t || el("span", { lang: "zh-CN" }, i.n)), i.t ? el("p", { lang: "zh-CN" }, i.n) : ""),
+      el("p", { className: "rv-score", title: "First rating by an AI model, not confirmed by an expert" }, el("b", {}, i.g + "/10"), el("span", {}, "importance"), el("span", { lang: "zh-CN" }, "模型初评"))),
       el("p", { className: "rv-meta" }, el("span", {}, FIELD[i.d] || i.d), el("span", {}, i.b), el("span", { className: "k " + (part ? "amber" : "blue") }, part ? "Partly solved" : "No solution found"),
-        i.x ? "" : el("span", { className: "k plain" }, "Extracted by AI, not verified")),
-      i.x ? el("div", { className: "rv-text" }, i.x) : el("p", { className: "dim" }, "Only a short description is shown here. Read the full question in the paper."),
-      el("p", { className: "rv-meta" }, el("a", { href: i.u, rel: "noopener nofollow" }, i.x ? "Source" : "Read the paper"), el("a", { href: report, rel: "noopener" }, "Report on GitHub"), i.l ? el("span", {}, "Licence: " + i.l) : ""));
+        i.r ? el("span", { className: "k plain" }, "Our wording") : ""),
+      i.x ? el("div", { className: "rv-text" }, i.x) : el("p", { className: "dim" }, "The full statement is being written. Until then, read the question in the paper. ", el("span", { lang: "zh-CN" }, "题面正在写，暂时请看论文。")),
+      el("details", { className: "rv-why" }, el("summary", {}, `Why ${i.g}/10?`), el("p", {}, i.w), el("p", { lang: "zh-CN" }, i.wz), el("p", { className: "dim" }, "First rating by an AI model, not confirmed by an expert. 模型初评，未经专家确认。")),
+      el("p", { className: "rv-meta" }, el("a", { href: i.u, rel: "noopener nofollow" }, i.x ? "Source" : "Read the paper"), el("a", { href: report, rel: "noopener" }, "Report on GitHub"), i.p ? el("span", {}, "In the paper: " + i.p) : "", i.l ? el("span", {}, "Licence: " + i.l) : ""));
   }
   function draw() {
     const words = f.q.value.toLowerCase().split(/\s+/).filter(Boolean);
     const hit = all.filter((i) => ["d", "b", "s"].every((k) => !f[k].value || i[k] === f[k].value) && words.every((w) => [i.id, i.t, i.n, i.x].join(" ").toLowerCase().includes(w)));
+    if (f.o.value !== "list") hit.sort((a, b) => (f.o.value === "high" ? b.g - a.g : a.g - b.g));
     const pages = Math.max(1, Math.ceil(hit.length / PER));
     page = Math.min(page, pages);
     $("rv-count").textContent = `${hit.length} shown of ${all.length}`;

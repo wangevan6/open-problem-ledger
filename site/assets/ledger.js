@@ -130,3 +130,13 @@
     });
   });
 })();
+
+// The ribbon's pause button.
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".ribbon .hold");
+  if (!b) return;
+  const held = b.parentElement.classList.toggle("held");
+  b.setAttribute("aria-pressed", held);
+  b.textContent = held ? "▶" : "❚❚";
+  b.setAttribute("aria-label", held ? "Start the moving text" : "Pause the moving text");
+});
