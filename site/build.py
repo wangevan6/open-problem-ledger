@@ -598,7 +598,7 @@ def load_review(path):
 
 def review_page(items, built):
     n = len(items)
-    ours = (" Statements marked “Our wording” were rewritten by AI from the source; the source is the authority."
+    ours = (" Statements marked “Our wording” were rewritten by AI from the source. Where the source leaves a condition open, we may have filled it in. The source is the authority."
             if any("r" in i for i in items) else "")
     body = f"""  <section class="sec">
     <div class="sec-head"><h1>{n} problems need review</h1><span class="cap" id="rv-count" aria-live="polite">Loading…</span></div>
